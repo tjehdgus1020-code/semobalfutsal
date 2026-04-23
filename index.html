@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>풋살 팀 메이커 ⚽</title>
+    <style>
+        :root {
+            --primary-color: #388e3c;
+            --accent-color: #ff9800;
+            --bg-color: rgba(255, 255, 255, 0.9);
+            --team-red: #d32f2f;
+            --team-blue: #1976d2;
+            --team-green: #2e7d32;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #f0f0f0;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1920&auto=format&fit=crop'); /* 풋살장 배경 */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--bg-color);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 650px;
+            text-align: center;
+            backdrop-filter: blur(5px); /* 배경 흐림 효과 */
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        p.subtitle {
+            margin-top: 0;
+            margin-bottom: 30px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #addBtn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        #addBtn:hover {
+            background-color: #2e7d32;
+        }
+
+        #generateBtn {
+            background-color: var(--accent-color);
+            color: #222;
+            width: 100%;
+            font-size: 1.2rem;
+            padding: 15px;
+        }
+
+        #generateBtn:hover {
+            background-color: #f57c00;
+        }
+
+        .status {
+            font-size: 1rem;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        #count {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        #playerList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+
+        #playerList li {
+            padding: 10px;
+            background-color: white;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        #playerList li:last-child {
+            border-bottom: none;
+        }
+
+        #playerList li:hover {
+            background-color: #fbfbfb;
+        }
+
+        #playerList li button.remove-btn {
+            background: none;
+            color: #999;
+            padding: 0 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        #playerList li button.remove-btn:hover {
+            color: #ff4d4d;
+        }
+
+        .team-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .team-box {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: white;
+            text-align: left;
+        }
+
+        .team-header {
+            padding: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .team-body {
+            padding: 20px;
+            background-color: white;
+            color: #333;
+            min-height: 150px;
+        }
+
+        .team-body ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .team-body li {
+            padding: 5px 0;
+        }
+
+        .red .team-header { background-color: var(--team-red); }
+        .blue .team-header { background-color: var(--team-blue); }
+        .green .team-header { background-color: var(--team-green); }
+
+        .error {
+            color: var(--team-red);
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚽ Futsal Team Maker</h1>
+        <p class="subtitle">참가자를 등록하고, 공을 뽑아 팀을 편성하세요!</p>
+        
+        <div class="section">
+            <div class="section-title">👤 참가자 등록</div>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="이름을 입력하세요">
+                <button onclick="addPlayer()" id="addBtn">참가하기</button>
+            </div>
+            <p id="error-msg" class="error"></p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📋 참가자 목록</div>
+            <p class="status">현재 <span id="count">0</span>명 등록 중 (12명 이상 필요)</p>
+            <ul id="playerList">
+                </ul>
+        </div>
+        
+        <div class="section">
+            <button onclick="generateTeams()" id="generateBtn">🔮 공 뽑기 (팀 편성)</button>
+        </div>
+        
+        <div class="section team-section" id="teamResult">
+            </div>
+    </div>
+
+    <script>
+        let players = [];
+
+        function addPlayer() {
+            const input = document.getElementById('nameInput');
+            const errorMsg = document.getElementById('error-msg');
+            const name = input.value.trim();
+
+            if (!name) {
+                errorMsg.innerText = "이름을 입력해주세요.";
+                errorMsg.style.display = "block";
+                input.focus();
+                return;
+            }
+            
+            errorMsg.style.display = "none";
+            players.push(name);
+            updateList();
+            input.value = '';
+            input.focus();
+        }
+
+        function removePlayer(index) {
+            players.splice(index, 1);
+            updateList();
+        }
+
+        function updateList() {
+            const list = document.getElementById('playerList');
+            const countSpan = document.getElementById('count');
+            
+            countSpan.innerText = players.length;
+            list.innerHTML = players.map((p, index) => 
+                `<li>${p} <button class="remove-btn" onclick="removePlayer(${index})">×</button></li>`
+            ).join('');
+        }
+
+        function generateTeams() {
+            const n = players.length;
+            const errorMsg = document.getElementById('error-msg');
+            const resultDiv = document.getElementById('teamResult');
+
+            if (n < 12) {
+                errorMsg.innerText = "최소 12명 이상의 참가자가 필요합니다.";
+                errorMsg.style.display = "block";
+                return;
+            }
+            
+            errorMsg.style.display = "none";
+            
+            // 셔플 알고리즘
+            const shuffled = [...players].sort(() => Math.random() - 0.5);
+            resultDiv.innerHTML = ""; // 이전 결과 초기화
+
+            if (n <= 14) {
+                // 2팀 (빨강, 파랑)
+                renderTeam(shuffled.slice(0, Math.floor(n/2)), "🔴 빨간색 팀", "red");
+                renderTeam(shuffled.slice(Math.floor(n/2)), "🔵 파란색 팀", "blue");
+            } else {
+                // 3팀 (빨강, 파랑, 초록)
+                const size = Math.floor(n / 3);
+                renderTeam(shuffled.slice(0, size), "🔴 빨간색 팀", "red");
+                renderTeam(shuffled.slice(size, size * 2), "🔵 파란색 팀", "blue");
+                renderTeam(shuffled.slice(size * 2), "🟢 초록색 팀", "green");
+            }
+        }
+
+        function renderTeam(members, title, colorClass) {
+            const teamBox = document.createElement('div');
+            teamBox.className = `team-box ${colorClass}`;
+            
+            teamBox.innerHTML = `
+                <div class="team-header">${title}</div>
+                <div class="team-body">
+                    <ul>${members.map(m => `<li>${m}</li>`).join('')}</ul>
+                </div>
+            `;
+            
+            document.getElementById('teamResult').appendChild(teamBox);
+        }
+    </script>
+</body>
+</html>
